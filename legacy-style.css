@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@500;600;700&family=STIX+Two+Math&display=swap');
+:root {
+    --text: #444a50;
+    --muted: #5d6670;
+    --heading: #343a40;
+    --link: #186c91;
+    --line: #e4e8eb;
+    --shell: 77.75rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: #fff;
+    color: var(--text);
+    font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: .15em;
+}
+
+a:hover { text-decoration-thickness: .13em; }
+
+:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+}
+
+.shell {
+    width: min(var(--shell), calc(100% - 3rem));
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 1;
+    top: .75rem;
+    left: .75rem;
+    padding: .45rem .8rem;
+    transform: translateY(-160%);
+    background: #fff;
+    font-weight: 700;
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header { border-bottom: 1px solid var(--line); }
+
+.header-inner {
+    display: flex;
+    min-height: 5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .15rem clamp(1.5rem, 5vw, 4rem);
+}
+
+.site-name, .nav-list a {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.site-name {
+    padding-block: .5rem;
+    color: var(--heading);
+    font-weight: 700;
+}
+
+.nav-list, .profile-links, .citations, .cv-list, .online-profiles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(.8rem, 2.4vw, 2.25rem);
+}
+
+.nav-list a { padding-block: .5rem; }
+.nav-list a[aria-current] { color: var(--heading); font-weight: 700; }
+.site-name:hover, .nav-list a:hover { text-decoration: underline; }
+
+.page-layout {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 12rem minmax(0, 48rem);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-block: 2.25rem 4.5rem;
+}
+
+.profile {
+    position: sticky;
+    top: 2rem;
+    color: var(--heading);
+}
+
+.profile-pic {
+    display: block;
+    width: 10.9rem;
+    max-width: 100%;
+    height: auto;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+}
+
+.profile-name {
+    margin: .6rem 0 .25rem;
+    font-size: 1.0625rem;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.profile-role {
+    margin: 0;
+    color: var(--muted);
+    font-size: .875rem;
+    line-height: 1.45;
+}
+
+.profile-links {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    margin-top: 1.15rem;
+    font-size: .85rem;
+}
+
+.profile-links li {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.profile-links svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+}
+
+.profile-links a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.profile-links a:hover { text-decoration: underline; }
+
+.content {
+    min-width: 0;
+    padding-top: 3.5rem;
+}
+
+.content :is(section, a)[id] { scroll-margin-top: 1.25rem; }
+.content section + section { margin-top: 2.25rem; }
+
+.content h1, .content h2, .content h3 {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
+.content h1, .content h2 {
+    margin: 0 0 .65rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.content h1 { font-size: 1.5rem; }
+.content h2 { font-size: 1.375rem; }
+.content > h1 + section { margin-top: 1.5rem; }
+.content h3 { font-size: 1.0625rem; }
+.content p {
+    margin: 0 0 1.15rem;
+    text-align: justify;
+}
+.content p:last-child { margin-bottom: 0; }
+.content a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+.citations, .cv-list { margin-bottom: 1rem; }
+.citations li, .cv-list li { padding-block: .75rem; }
+.citations li + li, .cv-list li + li { border-top: 1px solid var(--line); }
+.citations h3 { margin: 0 0 .35rem; }
+
+.citations p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .94rem;
+}
+
+.online-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+}
+
+.site-footer {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    background: #f5f7f8;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+@media (max-width: 48rem) {
+    body { font-size: 1rem; }
+    .shell { width: calc(100% - 2rem); }
+    .header-inner { min-height: 0; padding-block: .45rem; }
+    .page-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 1.75rem 3rem; }
+    .profile { position: static; }
+    .profile-summary { display: flex; align-items: center; gap: .85rem; }
+    .profile-pic { width: 4.5rem; padding: 2px; }
+    .profile-name { margin-top: 0; }
+    .profile-links { flex-direction: row; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .75rem; }
+    .content { padding-top: 0; }
+}
+
+/* Academic portfolio refresh */
+:root{--text:#253648;--muted:#53677a;--heading:#142c45;--link:#087e79;--line:#dce6ea;--shell:74rem}
+body{background:#f5f8fa;font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-header{background:#102940;border-bottom:3px solid #33b8ad}
+.header-inner{justify-content:space-between;gap:.35rem 1.25rem}
+.site-header .site-name,.site-header .nav-list a{color:#edf5fa}
+.site-header .nav-list a[aria-current]{color:#74e1d5}
+.page-layout{grid-template-columns:14rem minmax(0,1fr);gap:2.5rem;padding-block:2.5rem 4rem}
+.profile{background:white;border:1px solid var(--line);border-radius:18px;padding:1.25rem;box-shadow:0 8px 25px #142c4508}
+.profile-pic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.content{padding-top:0}
+.content p{text-align:left}
+.content h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.045em;border:0}
+.content h2{font-size:1.65rem;letter-spacing:-.025em}
+.hero{padding:clamp(1.5rem,4vw,3rem);border-radius:20px;background:linear-gradient(135deg,#102940,#173e55);color:#edf5fa}
+.hero h1,.hero a:not(.button){color:white}
+.hero .eyebrow{color:#8de7db}
+.eyebrow{display:block;color:var(--link);font-size:.75rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.65rem}
+.lead{font-size:1.25rem;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.3rem 0}
+.button{display:inline-block;border:1px solid #087e79;border-radius:8px;background:#087e79;color:white;padding:.65rem 1rem;text-decoration:none;font:inherit;font-weight:650;cursor:pointer}
+.button.secondary{background:white;color:#075c59;border-color:#b9d5d3}
+.button:hover{filter:brightness(.93)}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.card,.citations li,.cv-list li{background:white;border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+.card h3{margin:0 0 .6rem;font-size:1.2rem}
+.citations li+li,.cv-list li+li{margin-top:.75rem;border-top:1px solid var(--line)}
+.citations .paper-link{margin-top:.75rem}
+.site-footer{background:#102940;color:#dbe6ef}
+@media(max-width:48rem){.page-layout{grid-template-columns:1fr;gap:1.3rem}.profile-pic{width:4.5rem}.card-grid{grid-template-columns:1fr}.nav-list{gap:.2rem .9rem}.hero{padding:1.4rem}.profile{position:static}}
+@media print{.site-header,.profile,.site-footer,.actions,.skip-link{display:none}.page-layout{display:block;width:100%;padding:0}body{background:white}.cv-list li{break-inside:avoid;border:none;padding:.4rem 0}}
+
+/* Responsive illustrative research thumbnails */
+.research-thumbnail{display:block;width:100%;height:auto;aspect-ratio:24/13;border-radius:8px;margin-bottom:1rem;font-family:system-ui,sans-serif;border:1px solid #dce6ea;overflow:hidden}
+
+/* Academic typography */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+.site-name,.profile-name,.content h1,.content h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.025em}
+.content h1{line-height:1.15}.content h2{line-height:1.3}
+.content h3,.nav-list,.button,.eyebrow{font-family:Inter,system-ui,sans-serif}
+.content h3{font-weight:650}.nav-list a{font-weight:500}.eyebrow{font-weight:700}
+math,.equation{font-family:"STIX Two Math","Cambria Math",serif}
